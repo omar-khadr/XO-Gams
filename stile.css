@@ -1,0 +1,88 @@
+/* عام */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; width: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#0b0b0b,#121212);
+  color: beige;
+  direction: rtl;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* الحاوية الكاملة تمتلئ الشاشة */
+.game {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* عنوان - لوحة - حالة */
+  gap: 18px;
+  align-items: center;
+  justify-items: center;
+  padding: 20px;
+}
+
+/* العنوان */
+.title {
+  background: #f25;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: clamp(14px, 3vmin, 20px);
+}
+
+/* كلمة ملونة داخل العنوان */
+.span { color: #fa0; margin-left: 8px; }
+
+/* اللوحة (ثابتة التناسق وتتكيف مع الشاشة) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: min(12px, 3vmin);
+  width: min(640px, 90vmin);   /* يسمح بالتمدد على شاشات كبيرة */
+  height: min(640px, 90vmin);  /* يجعل اللوحة مربعة */
+  background: rgba(255,255,255,0.03);
+  padding: min(12px, 2vmin);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+
+/* المربعات: نحافظ على مربع بنسبة 1:1 مع حجم نص متغير */
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f25;
+  border-radius: 12px;
+  user-select: none;
+  font-size: calc(4vmin + 8px); /* يتغير حسب الشاشة */
+  font-weight: 600;
+  color: #fff;
+  aspect-ratio: 1 / 1; /* يضمن أن المربعات مربعة دائمًا */
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+/* تأثير hover / touch */
+.square:hover {
+  background: #000;
+  cursor: pointer;
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+}
+
+/* حالة اللعبة أسفل اللوحة */
+.status {
+  color: #ddd;
+  font-size: clamp(12px, 2.4vmin, 16px);
+  opacity: 0.95;
+}
+
+/* تحسين لعرض على شاشات صغيرة - تقليل تباعد وحواف */
+@media (max-width: 420px) {
+  .game { padding: 10px; gap: 12px; }
+  .board { gap: 8px; padding: 8px; border-radius: 10px; }
+  .title { padding: 8px 12px; border-radius: 8px; }
+}
